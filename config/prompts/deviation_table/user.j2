@@ -1,0 +1,23 @@
+## 偏离类型：{{ deviation_type }}
+
+## 招标要求
+原文：{{ requirement_text }}
+概括：{{ requirement_desc }}
+{% if has_numeric %}指标要求：{{ numeric_detail }}{% endif %}
+
+## 我方能力参考
+{{ company_capability }}
+
+## 偏离判定标准（来自 config.deviation_criteria，专家可改）
+- 正偏离：{{ deviation_criteria.positive }}
+- 无偏离：{{ deviation_criteria.none }}
+- 负偏离：{{ deviation_criteria.negative }}
+
+## 任务
+判定本条招标要求相对于我方能力的偏离状态，并给出投标响应文字。
+注意：涉及我方能力的内容必须来自上方"我方能力参考"，不得编造。
+
+## 输出格式（严格输出 JSON，不要输出任何解释文字）
+```json
+{"偏离状态": "正偏离|无偏离|负偏离", "投标响应": "我方响应（50-200字）", "说明": "补充说明"}
+```

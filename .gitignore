@@ -1,0 +1,17 @@
+.env
+data/uploads/*
+data/output/*
+data/db/*
+data/logs/*
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# 本地嵌入模型（体积大，不入库；部署时从缓存/内网拷贝）
+models/
+
+# IDE 工作区配置（机器相关）
+.idea/
+
+# 公开分支不纳入任何运行数据（解析结果/上传/产物/数据库/日志）
+data/

@@ -1,0 +1,72 @@
+[
+  {
+    "rule_id": "CR-001",
+    "name": "无效投标情形",
+    "description": "招标文件列明的无效投标/否决投标情形，命中即废标风险",
+    "severity": "critical",
+    "keywords": ["无效投标", "否决投标", "投标无效", "视为放弃"]
+  },
+  {
+    "rule_id": "CR-002",
+    "name": "资质否决项",
+    "description": "资格条件中的强制性资质要求，不满足直接否决",
+    "severity": "critical",
+    "keywords": ["须具备", "必须具备", "须具有", "须提供"]
+  },
+  {
+    "rule_id": "CR-003",
+    "name": "保证金要求",
+    "description": "投标保证金金额与缴纳要求",
+    "severity": "major",
+    "keywords": ["投标保证金", "保证金"]
+  },
+  {
+    "rule_id": "CR-004",
+    "name": "投标有效期",
+    "description": "投标有效期承诺要求，有效期不足可能被否决",
+    "severity": "major",
+    "keywords": ["投标有效期", "有效期不少于"]
+  },
+  {
+    "rule_id": "CR-005",
+    "name": "工期交付要求",
+    "description": "工期、交付时间与完成期限",
+    "severity": "major",
+    "keywords": ["工期", "交付时间", "完成期限", "上线时间"]
+  },
+  {
+    "rule_id": "CR-006",
+    "name": "联合体限制",
+    "description": "联合体投标与分包限制",
+    "severity": "major",
+    "keywords": ["联合体", "不接受联合体", "不允许分包"]
+  },
+  {
+    "rule_id": "CR-007",
+    "name": "业绩要求",
+    "description": "类似项目业绩要求，需与案例库比对",
+    "severity": "major",
+    "keywords": ["类似项目业绩", "近三年业绩", "合同金额", "业绩证明"]
+  },
+  {
+    "rule_id": "CR-008",
+    "name": "人员要求",
+    "description": "项目经理与拟派人员要求",
+    "severity": "major",
+    "keywords": ["项目经理", "拟派", "项目负责人", "驻场"]
+  },
+  {
+    "rule_id": "CR-009",
+    "name": "知识产权",
+    "description": "知识产权与交付物归属约束",
+    "severity": "minor",
+    "keywords": ["知识产权", "源代码", "交付物归属"]
+  },
+  {
+    "rule_id": "CR-010",
+    "name": "付款方式",
+    "description": "付款方式与质保金约定",
+    "severity": "minor",
+    "keywords": ["付款", "预付款", "进度款", "质保金"]
+  }
+]

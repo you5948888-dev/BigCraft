@@ -1,0 +1,24 @@
+{
+  "competitor_names": [],
+  "negative_phrases": [
+    "无法满足",
+    "不能提供",
+    "不予承诺",
+    "不具备",
+    "无法实现",
+    "不能满足",
+    "无法达到",
+    "不响应",
+    "无此能力",
+    "无法保证"
+  ],
+  "forbidden_patterns": [
+    "保证中标",
+    "承诺必中",
+    "中标后返利",
+    "与评委联系",
+    "商业贿赂",
+    "低于成本报价"
+  ],
+  "_note": "依据 docs/12 Q-05 定稿。competitor_names 刻意留空：请在每次投标前由商务人员填入真实竞品名，避免误报；negative_phrases 与 forbidden_patterns 为通用红线，已可用。"
+}

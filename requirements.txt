@@ -1,0 +1,13 @@
+langchain-openai
+chromadb
+python-dotenv
+pyyaml
+jinja2
+httpx
+loguru
+tiktoken
+python-docx
+openpyxl
+streamlit
+sentence-transformers
+pytest

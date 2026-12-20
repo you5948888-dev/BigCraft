@@ -1,0 +1,112 @@
+[
+  {
+    "id": "Q-001",
+    "name": "ISO9001 质量管理体系认证",
+    "subtype": "qualification",
+    "issue_date": "2023-06-01",
+    "valid_until": "2026-06-01",
+    "issuer": "示例认证机构",
+    "description": "覆盖软件开发、系统集成与运维服务的全过程质量管理体系认证",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-002",
+    "name": "ISO27001 信息安全管理体系认证",
+    "subtype": "qualification",
+    "issue_date": "2024-01-01",
+    "valid_until": "2027-01-01",
+    "issuer": "示例认证机构",
+    "description": "信息安全管理体系，覆盖数据安全、访问控制、安全开发生命周期",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-003",
+    "name": "ISO20000 信息技术服务管理体系认证",
+    "subtype": "qualification",
+    "issue_date": "2023-09-01",
+    "valid_until": "2026-09-01",
+    "issuer": "示例认证机构",
+    "description": "IT 服务管理体系，覆盖事件/问题/变更/发布管理流程",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-004",
+    "name": "CMMI 3 级（能力成熟度模型集成）",
+    "subtype": "qualification",
+    "issue_date": "2023-03-01",
+    "valid_until": "2026-03-01",
+    "issuer": "示例评估机构",
+    "description": "软件开发过程能力成熟度 3 级（已定义级），项目管理与工程过程标准化",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-005",
+    "name": "信息系统建设和服务能力等级证书（CS2 级）",
+    "subtype": "qualification",
+    "issue_date": "2024-05-01",
+    "valid_until": "2028-05-01",
+    "issuer": "示例行业协会",
+    "description": "信息系统建设和服务能力评估等级 CS2，具备中型规模信息系统建设与服务能力",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-006",
+    "name": "ITSS 信息技术服务运行维护标准符合性证书（二级）",
+    "subtype": "qualification",
+    "issue_date": "2023-11-01",
+    "valid_until": "2027-11-01",
+    "issuer": "示例行业协会",
+    "description": "运行维护服务能力符合性二级，覆盖运维人员/资源/技术/过程四要素",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-007",
+    "name": "软件企业证书（双软评估）",
+    "subtype": "qualification",
+    "issue_date": "2022-08-01",
+    "valid_until": "2026-08-01",
+    "issuer": "示例软件行业协会",
+    "description": "软件企业评估，主营业务为软件开发与信息技术服务",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-008",
+    "name": "企业信用等级 AAA 证书",
+    "subtype": "qualification",
+    "issue_date": "2024-02-01",
+    "valid_until": "2027-02-01",
+    "issuer": "示例信用评级机构",
+    "description": "企业信用等级 AAA，招投标信用加分项",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-009",
+    "name": "涉密信息系统集成乙级资质（示例）",
+    "subtype": "qualification",
+    "issue_date": "2023-04-01",
+    "valid_until": "2027-04-01",
+    "issuer": "示例审批机关",
+    "description": "涉密信息系统集成业务乙级资质（仅演示用：真实资质按涉密等级要求提供）",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  },
+  {
+    "id": "Q-010",
+    "name": "软件著作权登记证书（20 项，示例汇总）",
+    "subtype": "qualification",
+    "issue_date": "2024-06-01",
+    "valid_until": "",
+    "issuer": "示例版权中心",
+    "description": "自研平台组件、数据治理工具、运维自动化工具链等 20 项软件著作权（演示汇总条目）",
+    "_example": true,
+    "_note": "AI 生成的演示数据（D76）：仅供演示/答辩，正式使用前整包删除并替换为真实资料"
+  }
+]

@@ -1,0 +1,27 @@
+# 任务
+编写《创新亮点方案》，提出 2-3 个能拉开评分差距的创新点。
+
+# 本项目信息
+- 项目名称：{{ project_name }}
+
+# 评分标准（用于定位可加分的创新项）
+{% for item in scoring_items %}
+- {{ item.section_name }}（{{ item.max_score }}分）：{{ item.scoring_factors | join('；') }}
+{% endfor %}
+
+# 需响应的招标要求
+{% for req in requirements %}
+- [{{ req.req_id }}] ({{ req.mandatory_level }}) {{ req.description }}
+{% endfor %}
+
+# 可引用参考（行业标准 / 素材 / 历史方案）
+{{ knowledge_context }}
+
+# 写作要求
+1. 创新点数量控制在 2-3 个，宁少勿滥；
+2. 每个创新点必须写清楚：名称、对应的评分项、技术/管理机理、实施路径、可量化收益；
+3. 创新点必须是本项目可落地的，不能是空洞口号；
+4. 不得引入招标文件未要求且我方无法交付的内容。
+
+# 输出格式
+Markdown 正文，每个创新点使用二级标题。

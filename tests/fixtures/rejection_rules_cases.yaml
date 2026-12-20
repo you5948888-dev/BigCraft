@@ -1,0 +1,254 @@
+# 废标项 8 维度规则用例集（FR-023）
+# 依据 D43：**先于实现编写**——RejectionChecker 的维度判定必须让本用例集 100% 通过，
+# 否则不得开工其它检查项（与 100 条分级回归同一哲学：规则错就是错，不允许比例稀释）。
+#
+# 用例分两类：
+#   kind: text_rule（默认）——对单段文本做维度判定（招标原文 / 需求点原文）
+#         expected_dimension: 命中的维度；为空表示不应命中任何维度（防误报）
+#   kind: requirement_response——MUST 需求驱动核验（条款缺失维度）
+#         req_text: 需求点原文（MUST 级）
+#         response_text: 生成正文对该需求的响应（空串 = 未响应）
+#         expect_finding: 是否应产生"条款缺失"发现
+#
+# 8 维度（与 docs/04 李工评审意见一致）：
+#   qualification  资质资格（含有效期）
+#   signature      签字盖章（含密封）
+#   format         格式要求（字体/份数/装订/页码…）
+#   substantial    实质性响应（负偏离/重大偏差/偏离表）
+#   deadline       时间节点（截止/开标/工期/有效期）
+#   required_field 必填字段（报价/保证金/授权书…）
+#   star_clause    ★强制条款（带星号/三角标的条款）
+#   clause_missing 条款缺失（MUST 需求在正文中无响应）
+
+cases:
+  # ---------------- qualification 资质资格（6） ----------------
+  - id: RQ-001
+    dimension: qualification
+    text: "投标人须具备CMMI3级及以上认证，否则按无效投标处理。"
+    expected_dimension: qualification
+  - id: RQ-002
+    dimension: qualification
+    text: "投标人必须具有有效的ISO27001信息安全管理体系认证证书。"
+    expected_dimension: qualification
+  - id: RQ-003
+    dimension: qualification
+    text: "投标人应具备有效的建筑业企业资质证书，且在有效期内。"
+    expected_dimension: qualification
+  - id: RQ-004
+    dimension: qualification
+    text: "近三年须具有至少两个类似项目业绩，需提供合同复印件。"
+    expected_dimension: qualification
+  - id: RQ-005
+    dimension: qualification
+    text: "拟派项目经理须具有高级工程师职称及安全生产考核合格证。"
+    expected_dimension: qualification
+  - id: RQ-006
+    dimension: qualification
+    text: "供应商须已办理CA数字证书并完成供应商注册。"
+    expected_dimension: qualification
+
+  # ---------------- signature 签字盖章（6） ----------------
+  - id: RQ-010
+    dimension: signature
+    text: "投标文件正本每页均须加盖投标人公章。"
+    expected_dimension: signature
+  - id: RQ-011
+    dimension: signature
+    text: "投标函应由法定代表人或其授权代表签字并加盖单位公章。"
+    expected_dimension: signature
+  - id: RQ-012
+    dimension: signature
+    text: "正本与副本均须密封递交，封套上加盖密封章。"
+    expected_dimension: signature
+  - id: RQ-013
+    dimension: signature
+    text: "资格证明文件复印件必须加盖投标人印章。"
+    expected_dimension: signature
+  - id: RQ-014
+    dimension: signature
+    text: "开标一览表须签字盖章后单独密封。"
+    expected_dimension: signature
+  - id: RQ-015
+    dimension: signature
+    text: "未按要求签字盖章的投标文件将被拒绝。"
+    expected_dimension: signature
+
+  # ---------------- format 格式要求（5） ----------------
+  - id: RQ-020
+    dimension: format
+    text: "投标文件应采用A4纸打印，左侧装订，不得使用活页夹。"
+    expected_dimension: format
+  - id: RQ-021
+    dimension: format
+    text: "正本一份，副本四份，电子版U盘一份；页码须连续编写。"
+    expected_dimension: format
+  - id: RQ-022
+    dimension: format
+    text: "技术方案正文建议采用宋体小四号字，1.5倍行距，编制目录。"
+    expected_dimension: format
+  - id: RQ-023
+    dimension: format
+    text: "投标文件须按第八章规定的格式编制，不得改变格式内容。"
+    expected_dimension: format
+  - id: RQ-024
+    dimension: format
+    text: "文件应编制总目录，并按章节编写页码。"
+    expected_dimension: format
+
+  # ---------------- substantial 实质性响应（5） ----------------
+  - id: RQ-030
+    dimension: substantial
+    text: "对带★号条款的负偏离将被视为无效投标。"
+    expected_dimension: substantial
+  - id: RQ-031
+    dimension: substantial
+    text: "投标人必须对招标文件的全部实质性要求作出响应，无重大偏差。"
+    expected_dimension: substantial
+  - id: RQ-032
+    dimension: substantial
+    text: "技术偏离表须逐项填写，不得出现负偏离。"
+    expected_dimension: substantial
+  - id: RQ-033
+    dimension: substantial
+    text: "未实质响应招标需求的投标将被否决。"
+    expected_dimension: substantial
+  - id: RQ-034
+    dimension: substantial
+    text: "商务条款不允许负偏离，出现重大偏差按否决处理。"
+    expected_dimension: substantial
+
+  # ---------------- deadline 时间节点（6） ----------------
+  - id: RQ-040
+    dimension: deadline
+    text: "投标文件递交截止时间为2026年10月1日9:00，逾期不予受理。"
+    expected_dimension: deadline
+  - id: RQ-041
+    dimension: deadline
+    text: "开标时间：2026年10月1日9:30（北京时间）。"
+    expected_dimension: deadline
+  - id: RQ-042
+    dimension: deadline
+    text: "投标有效期：自开标之日起90个日历天。"
+    expected_dimension: deadline
+  - id: RQ-043
+    dimension: deadline
+    text: "工期要求：自合同签订之日起180个日历天内完成验收。"
+    expected_dimension: deadline
+  - id: RQ-044
+    dimension: deadline
+    text: "服务期为验收合格后提供3年运维服务。"
+    expected_dimension: deadline
+  - id: RQ-045
+    dimension: deadline
+    text: "投标人须在截标时间前将投标保证金汇入指定账户。"
+    expected_dimension: deadline
+
+  # ---------------- required_field 必填字段（6） ----------------
+  - id: RQ-050
+    dimension: required_field
+    text: "投标保证金：人民币伍万元整，须从投标人基本账户转出。"
+    expected_dimension: required_field
+  - id: RQ-051
+    dimension: required_field
+    text: "投标函须填写投标总价，并注明大写金额。"
+    expected_dimension: required_field
+  - id: RQ-052
+    dimension: required_field
+    text: "须提供法定代表人授权委托书原件。"
+    expected_dimension: required_field
+  - id: RQ-053
+    dimension: required_field
+    text: "资格证明文件须包括营业执照副本、税务登记证复印件。"
+    expected_dimension: required_field
+  - id: RQ-054
+    dimension: required_field
+    text: "须填写开户银行及银行账号，并附基本账户证明。"
+    expected_dimension: required_field
+  - id: RQ-055
+    dimension: required_field
+    text: "报价表必须按招标文件附表格式填写，不得缺项。"
+    expected_dimension: required_field
+
+  # ---------------- star_clause ★强制条款（5） ----------------
+  - id: RQ-060
+    dimension: star_clause
+    text: "★本项目核心交换机必须为原厂全新设备。"
+    expected_dimension: star_clause
+  - id: RQ-061
+    dimension: star_clause
+    text: "▲系统可用性不低于99.9%，此项为强制要求。"
+    expected_dimension: star_clause
+  - id: RQ-062
+    dimension: star_clause
+    text: "带★条款不满足或负偏离的，其投标将被否决。"
+    expected_dimension: star_clause
+  - id: RQ-063
+    dimension: star_clause
+    text: "＊数据库须支持主备双机热备部署。"
+    expected_dimension: star_clause
+  - id: RQ-064
+    dimension: star_clause
+    text: "参数表中标注★的指标为实质性要求，须逐条响应。"
+    expected_dimension: star_clause
+
+  # ---------------- 防误报（不应命中任何维度） ----------------
+  - id: RQ-070
+    dimension: ""
+    text: "系统应支持多租户管理，各租户数据逻辑隔离。"
+    expected_dimension: ""
+  - id: RQ-071
+    dimension: ""
+    text: "平台采用微服务架构，便于后续功能扩展。"
+    expected_dimension: ""
+  - id: RQ-072
+    dimension: ""
+    text: "数据中台将整合各业务系统的数据资源。"
+    expected_dimension: ""
+  - id: RQ-073
+    dimension: ""
+    text: "建议采用云原生方式部署，以提升资源利用率。"
+    expected_dimension: ""
+  - id: RQ-074
+    dimension: ""
+    text: "该项目建设内容涵盖数据治理与平台开发等相关工作。"
+    expected_dimension: ""
+
+  # ---------------- clause_missing 条款缺失（MUST 驱动核验，6） ----------------
+  - id: RQ-080
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "系统必须支持不少于1000个并发用户访问。"
+    response_text: "本方案采用集群架构，支持不少于1000个并发用户访问。"
+    expect_finding: false
+  - id: RQ-081
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "系统必须支持不少于1000个并发用户访问。"
+    response_text: ""
+    expect_finding: true
+  - id: RQ-082
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "投标人须具备CMMI3级及以上认证。"
+    response_text: "我方具备CMMI3级认证，证书复印件见资格证明文件。"
+    expect_finding: false
+  - id: RQ-083
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "投标人须具备CMMI3级及以上认证。"
+    response_text: "平台整体采用三层架构设计，保障系统稳定运行。"
+    expect_finding: true
+  - id: RQ-084
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "★核心交换机必须为原厂全新设备。"
+    response_text: ""
+    expect_finding: true
+  - id: RQ-085
+    kind: requirement_response
+    dimension: clause_missing
+    req_text: "投标保证金须在开标前到账。"
+    response_text: "保证金已按招标文件要求于开标前缴纳到账。"
+    expect_finding: false
+
+# 用例数量自检：本文件应含 ≥40 条（D43 要求），由测试断言

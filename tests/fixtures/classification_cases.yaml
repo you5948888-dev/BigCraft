@@ -1,0 +1,130 @@
+# ============================================================
+# 需求等级分级回归测试集
+# 用法：pytest tests/test_classifier.py -v   （必须 100% 通过）
+# 纪律：
+#   1. expected 必须由规则推导（见 derived_from），不得凭直觉填写；
+#   2. expected 仅允许 MUST / SHOULD / MAY；
+#   3. 争议用例请移入 known_ambiguities.yaml，不得稀释通过率。
+# 规模：100 条
+# 分布：MUST 30 / SHOULD 25 / MAY 15 / 拦截 12 / 否定 10 / 无命中 6 / 冲突 2
+# ============================================================
+
+schema:
+  required: [text, expected, derived_from]
+  expected_enum: ["MUST", "SHOULD", "MAY"]
+
+cases:
+
+  # ══════════════ 一、MUST 级（30 条）══════════════
+  - {group: must, text: "投标人必须提供系统安全设计方案", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "投标人必须提供完整的售后服务方案", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "系统必须支持7×24小时运行", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "投标文件必须加盖投标人公章", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "系统必须满足等保三级要求", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "投标人必须提供近三年财务报表", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "项目负责人必须具有高级职称", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "数据备份必须每日执行", expected: "MUST", derived_from: "keyword:必须"}
+  - {group: must, text: "系统响应时间不得超过3秒", expected: "MUST", derived_from: "keyword:不得；「响应」被拦截词占用"}
+  - {group: must, text: "投标人不得转包或分包本项目", expected: "MUST", derived_from: "keyword:不得"}
+  - {group: must, text: "系统不得出现单点故障", expected: "MUST", derived_from: "keyword:不得"}
+  - {group: must, text: "不得以低于成本的价格投标", expected: "MUST", derived_from: "keyword:不得（句首命中）"}
+  - {group: must, text: "禁止使用未经授权的第三方组件", expected: "MUST", derived_from: "keyword:禁止"}
+  - {group: must, text: "本项目禁止挂靠投标", expected: "MUST", derived_from: "keyword:禁止"}
+  - {group: must, text: "投标文件应当包含技术方案和实施方案", expected: "MUST", derived_from: "keyword:应当"}
+  - {group: must, text: "投标人应当具备独立法人资格", expected: "MUST", derived_from: "keyword:应当"}
+  - {group: must, text: "系统应当支持国产化适配", expected: "MUST", derived_from: "keyword:应当"}
+  - {group: must, text: "系统应当提供完整的审计日志", expected: "MUST", derived_from: "keyword:应当"}
+  - {group: must, text: "严禁提供虚假材料", expected: "MUST", derived_from: "keyword:严禁"}
+  - {group: must, text: "严禁在投标文件中出现其他公司名称", expected: "MUST", derived_from: "keyword:严禁"}
+  - {group: must, text: "系统并发能力不低于1000", expected: "MUST", derived_from: "keyword:不低于"}
+  - {group: must, text: "可用性不低于99.9%", expected: "MUST", derived_from: "keyword:不低于；「可」命中MAY但不影响MUST优先级"}
+  - {group: must, text: "质保期不少于3年", expected: "MUST", derived_from: "keyword:不少于"}
+  - {group: must, text: "驻场人员不少于2人", expected: "MUST", derived_from: "keyword:不少于"}
+  - {group: must, text: "系统必须支持不少于500个并发用户", expected: "MUST", derived_from: "最长匹配：不少于优先于必须"}
+  - {group: must, text: "各模块配置数量不得少于3个", expected: "MUST", derived_from: "最长匹配：不得少于优先于不得"}
+  - {group: must, text: "系统吞吐量不得低于5000TPS", expected: "MUST", derived_from: "最长匹配：不得低于优先于不得"}
+  - {group: must, text: "投标人务必在截止时间前提交", expected: "MUST", derived_from: "keyword:务必"}
+  - {group: must, text: "投标人须具备ISO27001认证", expected: "MUST", derived_from: "keyword:须（未被「须知」拦截）"}
+  - {group: must, text: "中标人须在合同签订后30日内进场", expected: "MUST", derived_from: "keyword:须（未被「须知」拦截）"}
+
+  # ══════════════ 二、SHOULD 级（25 条）══════════════
+  - {group: should, text: "系统应支持多租户管理", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "系统应提供完善的权限管理功能", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "投标人应提供项目组织架构图", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "系统应采用微服务架构", expected: "SHOULD", derived_from: "keyword:应（「应用」未命中）"}
+  - {group: should, text: "系统应支持横向扩展", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "系统应具备容灾能力", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "投标人应说明实施周期", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "应提供接口对接方案", expected: "SHOULD", derived_from: "keyword:应（句首命中）"}
+  - {group: should, text: "系统应支持日志审计", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "系统应满足可维护性要求", expected: "SHOULD", derived_from: "keyword:应；等级在各档位间取高"}
+  - {group: should, text: "投标人应具备相关行业经验", expected: "SHOULD", derived_from: "keyword:应"}
+  - {group: should, text: "建议采用国产数据库", expected: "SHOULD", derived_from: "keyword:建议"}
+  - {group: should, text: "建议提供移动端应用", expected: "SHOULD", derived_from: "keyword:建议"}
+  - {group: should, text: "建议增加数据可视化功能", expected: "SHOULD", derived_from: "keyword:建议"}
+  - {group: should, text: "建议对本项目提供定制开发", expected: "SHOULD", derived_from: "keyword:建议"}
+  - {group: should, text: "建议提供备品备件清单", expected: "SHOULD", derived_from: "keyword:建议"}
+  - {group: should, text: "需要提供系统运维方案", expected: "SHOULD", derived_from: "keyword:需要"}
+  - {group: should, text: "需要提供系统培训计划", expected: "SHOULD", derived_from: "keyword:需要"}
+  - {group: should, text: "需要说明系统的扩展能力", expected: "SHOULD", derived_from: "keyword:需要"}
+  - {group: should, text: "需要提供详细的进度计划", expected: "SHOULD", derived_from: "keyword:需要"}
+  - {group: should, text: "优先考虑采用成熟产品", expected: "SHOULD", derived_from: "keyword:优先"}
+  - {group: should, text: "优先选用本地化服务团队", expected: "SHOULD", derived_from: "keyword:优先"}
+  - {group: should, text: "界面设计宜简洁清晰", expected: "SHOULD", derived_from: "keyword:宜"}
+  - {group: should, text: "文档宜采用中文编写", expected: "SHOULD", derived_from: "keyword:宜"}
+  - {group: should, text: "系统宜支持多种部署方式", expected: "SHOULD", derived_from: "keyword:宜"}
+
+  # ══════════════ 三、MAY 级（15 条）══════════════
+  - {group: may, text: "可以采用云原生部署方式", expected: "MAY", derived_from: "keyword:可以"}
+  - {group: may, text: "可以支持多种开发语言", expected: "MAY", derived_from: "keyword:可以"}
+  - {group: may, text: "可以增加数据备份策略", expected: "MAY", derived_from: "keyword:可以"}
+  - {group: may, text: "可以提供现场技术支持", expected: "MAY", derived_from: "keyword:可以"}
+  - {group: may, text: "例如提供移动端应用", expected: "MAY", derived_from: "keyword:例如（句首，不构成示例语境）"}
+  - {group: may, text: "例如提供API接口文档", expected: "MAY", derived_from: "keyword:例如（句首，不构成示例语境）"}
+  - {group: may, text: "推荐使用开源的中间件", expected: "MAY", derived_from: "keyword:推荐"}
+  - {group: may, text: "推荐采用容器化部署", expected: "MAY", derived_from: "keyword:推荐"}
+  - {group: may, text: "推荐提供在线帮助文档", expected: "MAY", derived_from: "keyword:推荐"}
+  - {group: may, text: "推荐对关键功能提供操作视频", expected: "MAY", derived_from: "keyword:推荐"}
+  - {group: may, text: "可提供定制开发服务", expected: "MAY", derived_from: "keyword:可"}
+  - {group: may, text: "系统可支持多种浏览器", expected: "MAY", derived_from: "keyword:可"}
+  - {group: may, text: "可提供一年的免费维保", expected: "MAY", derived_from: "keyword:可"}
+  - {group: may, text: "可选用国产操作系统", expected: "MAY", derived_from: "keyword:可"}
+  - {group: may, text: "如提供演示环境需提前预约", expected: "MAY", derived_from: "keyword:如"}
+
+  # ══════════════ 四、拦截词防误命中（12 条）══════════════
+  - {group: interceptor, text: "投标人应满足所有技术要求并提供响应文件", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「响应」被拦截词占用"}
+  - {group: interceptor, text: "系统应支持相应的数据备份机制", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「相应」被拦截词占用"}
+  - {group: interceptor, text: "供应商应提供可靠的系统架构", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「供应」「应商」「可靠」均被占用"}
+  - {group: interceptor, text: "系统应保证应用的高可用性", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「应用」被拦截词占用"}
+  - {group: interceptor, text: "投标人应了解相关须知内容", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「须知」被拦截词占用"}
+  - {group: interceptor, text: "如遇故障应及时响应", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「响应」被拦截词占用"}
+  - {group: interceptor, text: "该系统应适应多种网络环境", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「适应」被拦截词占用"}
+  - {group: interceptor, text: "投标人应对应招标文件的编号要求", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「对应」被拦截词占用"}
+  - {group: interceptor, text: "卖方应保证系统可靠性", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「可靠」被拦截词占用"}
+  - {group: interceptor, text: "系统应支持许可管理", expected: "SHOULD", guard_test: true, derived_from: "keyword:应；「许可」被拦截词占用"}
+  - {group: interceptor, text: "投标须知", expected: "SHOULD", needs_review: true, guard_test: true, derived_from: "「须知」整体占用 → 无有效命中 → default_level=SHOULD"}
+  - {group: interceptor, text: "投标人须知悉全部条款", expected: "SHOULD", needs_review: true, guard_test: true, derived_from: "「须知」整体占用 → 「须」无效 → 无命中 → default_level"}
+
+  # ══════════════ 五、否定前缀（10 条）══════════════
+  - {group: negation, text: "不需要提供纸质版投标文件", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "negation:不 → 「需要」无效 → no_keyword_hit → default_level"}
+  - {group: negation, text: "无需单独提供安全方案", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "「无须」被拦截 + 无有效命中 → default_level"}
+  - {group: negation, text: "设备不需要单独报价", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "negation:不 → 「需要」无效 → default_level"}
+  - {group: negation, text: "不要求提供投标保证金", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "无关键词命中 → default_level"}
+  - {group: negation, text: "系统不支持离线部署", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "无关键词命中 → default_level"}
+  - {group: negation, text: "本项目不接受联合体投标", expected: "MUST", needs_review: false, negation_test: false, derived_from: "2026-09-16 词表扩充：新增 MUST 词「不接受」——不接受联合体=投标人强制约束，违反即无效（原期望为旧词表下的 default_level，经人工裁决修正）"}
+  - {group: negation, text: "免提供纸质材料", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "无关键词命中 → default_level"}
+  - {group: negation, text: "投标人不必提供样品", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "无关键词命中 → default_level"}
+  - {group: negation, text: "无需响应此项要求", expected: "SHOULD", needs_review: true, negation_test: true, derived_from: "「响应」被拦截 + 无有效命中 → default_level"}
+  - {group: negation, text: "非必须提供的内容可省略", expected: "MAY", negation_test: true, derived_from: "negation:非 → 「必须」「须」无效；keyword:可 → MAY"}
+
+  # ══════════════ 六、无命中 → 默认等级 + 强制复核（6 条）══════════════
+  - {group: no_hit, text: "系统架构采用分层设计", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+  - {group: no_hit, text: "提供一份项目实施方案", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+  - {group: no_hit, text: "投标人具有独立法人资格", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+  - {group: no_hit, text: "本项目工期为180天", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+  - {group: no_hit, text: "项目地点位于某市高新区", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+  - {group: no_hit, text: "付款方式为分期付款", expected: "SHOULD", needs_review: true, no_hit_test: true, derived_from: "no_keyword_hit → default_level=SHOULD"}
+
+  # ══════════════ 七、多等级冲突取高（2 条）══════════════
+  - {group: conflict, text: "必须同时满足以下可选功能中的至少3项", expected: "MUST", conflict_test: true, derived_from: "keyword:必须 与 可 → rule_level_priority=highest → MUST"}
+  - {group: conflict, text: "系统应支持的功能也可以是可选的", expected: "SHOULD", conflict_test: true, derived_from: "keyword:应 与 可以 → rule_level_priority=highest → SHOULD"}

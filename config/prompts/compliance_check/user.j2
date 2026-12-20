@@ -1,0 +1,42 @@
+# 需求点列表
+{% for req in requirements %}
+**[{{ req.req_id }}]** ({{ req.mandatory_level }}) {{ req.description }}
+- 原文：{{ req.source_text }}
+{% if req.has_numeric %}- 指标：{{ req.numeric_detail }}{% endif %}
+{% endfor %}
+
+# 投标技术方案
+{{ proposal_content }}
+
+# 判定标准（来自 config.response_criteria，专家可改）
+- 完全响应：{{ response_criteria.fully_responded }}
+- 部分响应：{{ response_criteria.partially_responded }}
+- 未响应：{{ response_criteria.not_responded }}
+
+# 审查任务
+对每个需求点逐一判定其响应状态。注意严格标准：**仅提到相关概念但没有具体内容，算"部分响应"**。
+
+# 输出格式（严格输出 JSON，不要输出任何解释文字）
+```json
+{
+  "check_results": [
+    {
+      "req_id": "需求ID",
+      "response_status": "fully_responded|partially_responded|not_responded",
+      "response_quality": "excellent|good|acceptable|poor",
+      "evidence": "引用方案中的响应原文（无则留空）",
+      "issue": "存在的问题（无则留空）",
+      "suggestion": "改进建议"
+    }
+  ],
+  "summary": {
+    "total": 0,
+    "fully_responded": 0,
+    "partially_responded": 0,
+    "not_responded": 0,
+    "response_rate": "0%",
+    "critical_gaps": ["未响应的MUST级需求ID"],
+    "overall_assessment": "整体评价（200字内）"
+  }
+}
+```

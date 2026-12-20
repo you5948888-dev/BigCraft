@@ -1,0 +1,31 @@
+{
+  "_note": "错别字与用字规范词表（FR-061 / 候选 C26）。**词表驱动、零 LLM**：专家可自行增删条目，改这里即生效，无需改代码（原则 1）。severity 取 critical/major/minor；context 非空时要求同一段落内出现其中任一上下文词才报；exclude_context 非空时只要段落出现其中任一短语就**不报**（用于排除正确用法，如“截止时间/截止日期”是正确的，只有“截止2026年…”才是错写）。",
+  "_example": false,
+  "typos": [
+    {"wrong": "帐号", "right": "账号", "severity": "major", "note": "财务/系统术语规范用字"},
+    {"wrong": "帐户", "right": "账户", "severity": "major", "note": "财务/系统术语规范用字"},
+    {"wrong": "制做", "right": "制作", "severity": "major", "note": "常见错写"},
+    {"wrong": "按装", "right": "安装", "severity": "major", "note": "常见错写"},
+    {"wrong": "既使", "right": "即使", "severity": "major", "note": "常见错写"},
+    {"wrong": "冒然", "right": "贸然", "severity": "major", "note": "常见错写"},
+    {"wrong": "沿续", "right": "延续", "severity": "major", "note": "常见错写"},
+    {"wrong": "迫不急待", "right": "迫不及待", "severity": "major", "note": "成语错写"},
+    {"wrong": "再接再励", "right": "再接再厉", "severity": "major", "note": "成语错写"},
+    {"wrong": "有条不絮", "right": "有条不紊", "severity": "major", "note": "成语错写"},
+    {"wrong": "相辅相承", "right": "相辅相成", "severity": "major", "note": "成语错写"},
+    {"wrong": "郑重其是", "right": "郑重其事", "severity": "major", "note": "成语错写"},
+    {"wrong": "与日具增", "right": "与日俱增", "severity": "major", "note": "成语错写"},
+    {"wrong": "一愁莫展", "right": "一筹莫展", "severity": "major", "note": "成语错写"},
+    {"wrong": "首曲一指", "right": "首屈一指", "severity": "major", "note": "成语错写"},
+    {"wrong": "无与轮比", "right": "无与伦比", "severity": "major", "note": "成语错写"},
+    {"wrong": "立杆见影", "right": "立竿见影", "severity": "major", "note": "成语错写"},
+    {"wrong": "络绎不决", "right": "络绎不绝", "severity": "major", "note": "成语错写"},
+    {"wrong": "登陆", "right": "登录", "severity": "minor", "note": "仅当与系统/平台相关时才算错写（“登陆地点”是正确用法）", "context": ["系统", "平台", "网站", "后台", "门户", "账号", "账号"]},
+    {"wrong": "截止", "right": "截至", "severity": "minor", "note": "后接时间点时规范用“截至”", "context": ["年", "月", "日"], "exclude_context": ["截止时间", "截止日期", "截止之日", "截止到", "递交截止"]}
+  ],
+  "character_rules": {
+    "repeated_punctuation": "重复标点（如“。。”、“，，”）",
+    "space_before_punctuation": "标点前多余空格",
+    "halfwidth_punctuation_after_chinese": "中文后使用半角标点"
+  }
+}

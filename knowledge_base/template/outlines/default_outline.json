@@ -1,0 +1,30 @@
+{
+  "doc_type": "tech_proposal",
+  "sections": [
+    {
+      "id": "1",
+      "title": "项目理解与需求分析",
+      "level": 1,
+      "children": [
+        {"id": "1.1", "title": "项目背景理解", "level": 2},
+        {"id": "1.2", "title": "建设目标理解", "level": 2},
+        {"id": "1.3", "title": "重点难点分析", "level": 2}
+      ]
+    },
+    {
+      "id": "2",
+      "title": "总体设计方案",
+      "level": 1,
+      "children": [
+        {"id": "2.1", "title": "设计原则", "level": 2},
+        {"id": "2.2", "title": "总体架构", "level": 2},
+        {"id": "2.3", "title": "技术路线", "level": 2}
+      ]
+    },
+    {"id": "3", "title": "详细设计方案（核心响应区）", "level": 1},
+    {"id": "4", "title": "实施方案", "level": 1},
+    {"id": "5", "title": "售后服务方案", "level": 1},
+    {"id": "6", "title": "培训方案", "level": 1},
+    {"id": "7", "title": "附件", "level": 1}
+  ]
+}

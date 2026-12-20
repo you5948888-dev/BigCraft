@@ -1,0 +1,255 @@
+# ============================================================
+# BidCraft 主配置文件  (Release R0.1)
+# 敏感信息放 .env；所有配置项由 src/config.py 的 AppConfig 类型化声明
+# 各模块禁止以字符串路径直接 config.get(...)
+# ============================================================
+
+parser:                            # MinerU 官方 v4 批量协议（2026-09-13 对接完成）
+  provider: "mineru_api"
+  ocr_enabled: true                # 官方协议 is_ocr（扫描件自动 OCR）
+  timeout: 300
+  max_file_size_mb: 200            # 与官方上限一致
+  poll_interval_sec: 3
+  language: "ch"                   # 文档语言
+  model_version: "vlm"             # pipeline / vlm（推荐）；.env 的 MINERU_MODEL 可覆盖
+  enable_formula: true
+  enable_table: true
+
+llm:
+  # 2026-09-17（D55）：**切换到 DeepSeek 官方 API**（base_url/密钥见 .env）。
+  #   原因：内网 vLLM 网关持续 502/504（实证 #20/#21/#22：quality 档单次生成
+  #   超过网关上闸值），先降到官方 API 保交付；内网配置保留在 .env 注释中可随时切回。
+  # ★ 模型名必须与服务端实际 id 一致（实证 #3）：`python run.py models` 会
+  #   打印 /v1/models 的 id 列表并校验配置名 → 名称不符会 404，以服务端为准。
+  #   .env 的 LLM_MODEL 会覆盖下方 model_name（换模型只改一行 .env）。
+  # ★ disable_thinking 是**公司内网 vLLM 专有**参数（chat_template_kwargs 透传）；
+  #   官方 API 下必须为 false，否则可能被拒。
+  models:
+    fast:
+      model_name: "deepseek-flash"
+      temperature: 0.1
+      # ★ 实证 #15：需求提取单块可产出 35+ 条 JSON（约 5k token），4096 必截断。
+      #   ⚠ DeepSeek 按 token 计费：max_tokens 是"上限"，用不满不花钱。
+      max_tokens: 8192
+      supports_temperature: true
+      disable_thinking: false
+    quality:
+      model_name: "deepseek-flash"
+      temperature: 0.3
+      max_tokens: 8192
+      supports_temperature: true
+      disable_thinking: false
+  # token 计价（FR-055，3-3 批次）：用于页面/日志估算"本次生成花了多少钱"。
+  # 键 = 模型名（或档位名），值 = 每千 token 单价（元）。**留空则只统计 token、不估费用**
+  # ——价格以服务方官方价目为准，由运维填写；系统不猜数字（D38 同源原则）。
+  # 示例（请按实际价目填写后再启用）：
+  #   pricing:
+  #     deepseek-flash: {input: 0.0005, output: 0.0015}
+  pricing: {}
+  routing:
+    requirement_extraction: "fast"
+    requirement_classification: "fast"
+    scoring_analysis: "fast"
+    risk_detection: "fast"
+    outline_generation: "fast"
+    section_writing: "quality"
+    deviation_generation: "fast"
+    plan_generation: "quality"
+    compliance_check: "fast"
+    quality_assessment: "fast"
+  retry_times: 3                  # 工程补充，待确认
+  retry_delay_sec: 2
+  request_timeout_sec: 180
+  json_fallback_to_fast: true     # call_json 失败时降级 fast 重试
+  json_strict_retry: true         # 同档位再用"只输出JSON"严格提示重试一次（实测可救回解析失败）
+  gateway_fallback_to_fast: true  # 网关类错误（502/503/504/超时/429）重试耗尽后，quality 档自动降级 fast 单次重写（FR-042，实证 #20：宁要降级稿，不要失败章）
+  gateway_cooldown_sec: 180       # 档位熔断冷却秒数（FR-045，实证 #21/22）：网关类错误后该档位冷却期内直接跳过，避免每章节重复浪费 3 次重试；0=关闭
+
+embedding:                         # 独立成段；禁用 Chroma 内置默认 embedding
+  # ── 2026-09-17 切换：改用**本地 bge-base-zh-v1.5（768 维）**
+  #    原因：内网 bgem3 端点 :50180 持续 502（服务未起），知识库检索全程降级；
+  #    本地模型让检索能力与内网服务解耦（数据不出本机，离线可用）。
+  #    切回内网：provider 改 "openai_api"、model_name 改 "BAAI/bgem3"（.env 保留原值可参考）。
+  #    ⚠ 换模型**必须重建索引**（1024 维 → 768 维不兼容）：`python run.py kb-rebuild`
+  provider: "sentence_transformers"
+  # 两种放法（system 会自动识别，都要求 local_files_only=true 时不联网）：
+  #   ① 仓库内目录：model_name: "models/bge-base-zh-v1.5"   ← 推荐（离线打包/迁移方便）
+  #   ② HF 规范名：本机 HuggingFace 缓存已有即可（当前即用此法，零下载）
+  model_name: "BAAI/bge-base-zh-v1.5"
+  device: "cpu"                    # 仅本地 provider 使用（cpu / cuda）
+  local_files_only: true           # 仅本地 provider 使用：绝不触发联网下载
+  # 文本模型、VLM 的 model_name 可由 .env 覆盖（LLM_MODEL / VLM_MODEL）；
+  # Embedding 的 model_name 支持 .env 的 EMBEDDING_MODEL 覆盖（2026-09-17 统一），
+  # api_key / api_base 从 .env 读取（provider=openai_api 时才需要）：
+
+vlm:                               # 多模态模型（2026-09-15 新增；用途预留）
+  # 实测：端点 50179 对外 id = DeepDecide-vl-7b（vLLM 实际加载 Qwen2.5-VL-32B-Instruct，
+  # max_model_len=20000）；文本调用 200 通过。
+  # 当前解析链路走 MinerU（自带 OCR/版面分析），故 enabled=false ——
+  # 启用前必须先有明确调用方（图纸/截图/扫描件图像级理解），避免死配置。
+  provider: "openai_api"
+  model_name: "DeepDecide-vl-7b"
+  enabled: false
+  max_tokens: 2048
+  temperature: 0.2
+  # api_key / api_base 从 .env 读取：VLM_API_KEY / VLM_API_BASE_URL
+
+chunking:
+  max_tokens: 2500
+  min_tokens: 300                  # 工程补充，待确认
+  overlap_ratio: 0.12
+  keep_table_with_context: true
+
+requirement_classification:
+  # Q-02/Q-03 定稿（docs/12 专家终审结论）：version 2
+  version: 2
+  scope: "requirement"
+  negation_prefixes: ["不", "无须", "无需", "免", "非"]
+  # 注意：示例引导词刻意**不收录单字"如"**——"如"同时是 MAY 关键词且与拦截词表
+  # （如果/如下/如何/如此/如上）存在冲突风险，单独作引导词会造成误降级；
+  # 复合词已由拦截词表覆盖，"如需"覆盖主要场景。
+  example_leads: ["例如", "比如", "示例", "参考", "如需"]
+  # 拦截词表：优先匹配并占用区间。
+  # 说明：docs/12 Q-02 以 {keyword, patterns} 形式表述，此处为其**并集**的平铺形式
+  #（与 AppConfig: interceptors: list[str] 契约一致，语义完全等价）。
+  interceptors:
+    - "须知"
+    - "无须"
+    - "响应"
+    - "对应"
+    - "供应"
+    - "相应"
+    - "适应"
+    - "效应"
+    - "应用"
+    - "应商"
+    - "可靠"
+    - "许可"
+    - "认可"
+    - "可能"
+    - "可见"
+    - "可行"
+    - "如果"
+    - "如下"
+    - "如上"
+    - "如此"
+    - "如何"
+    - "不宜"
+  levels:
+    MUST:   ["必须", "不得", "禁止", "应当", "严禁", "不低于", "不少于",
+             "不得少于", "不得低于", "务必", "须",
+             "强制", "不接受"]   # 2026-09-16 扩充（"非强制"由否定前缀拦截）
+    SHOULD: ["应", "需要", "建议", "优先", "宜", "应满足",
+             "尽量", "原则上"]    # 2026-09-16 扩充
+    MAY:    ["可", "可以", "例如", "如", "推荐", "鼓励",
+             "酌情", "视需要"]    # 2026-09-16 扩充
+  rule_level_priority: "highest"   # 规则内多等级取法（显式读取）
+  llm_rule_conflict_policy: "highest"  # LLM vs 规则裁决
+  default_level: "SHOULD"          # Q-03 定稿：维持 SHOULD + 硬门禁
+  review_when: ["no_keyword_hit", "level_conflict", "example_context"]
+  review_gate:
+    enabled: true                  # needs_review 硬门禁
+
+categories:
+  - "功能需求"
+  - "性能需求"
+  - "安全需求"
+  - "资质要求"
+  - "格式要求"
+  - "商务条款"
+  - "合同条款"
+  - "其他"
+
+strategy_rules:                    # 顶层；结构化 DSL
+  - when: {field: has_numeric, op: is_true}
+    then: exceed
+  - when: {field: category, op: in, value: ["资质要求"]}
+    then: case_study
+  - when: {field: source_text, op: contains_any, value: ["架构", "设计", "技术路线"]}
+    then: architecture
+  - when: {field: "*", op: default}
+    then: direct
+
+response_criteria:                 # Q-06 定稿（docs/12）
+  fully_responded: "方案中对该需求有明确、直接、完整的回应，包含具体技术方案或措施描述，且覆盖需求中的所有要点；数值型需求须给出具体数值或明确承诺"
+  partially_responded: "方案中提到了相关内容，但缺少具体方案/数值，或只覆盖了需求的部分要点"
+  not_responded: "方案中完全没有提及该需求相关的任何内容"
+
+deviation_criteria:                # Q-07 定稿（docs/12）
+  positive: "投标方案的指标、承诺或范围优于招标要求（如要求500并发、我方承诺2000）"
+  none: "投标方案完全满足招标要求，不多不少"
+  negative: "投标方案不满足招标要求（应尽量避免，负偏离须人工复核后确认是否接受）"
+
+knowledge:
+  chroma_persist_dir: "data/db/chroma"
+  top_k: 5
+  similarity_threshold: 0.65       # 工程补充，待确认
+  # 示例数据是否参与生成（C24/FR-031，2026-09-17）：默认 true = **排除**。
+  #   知识库当前没有真实资料（企业库是示例数据）——若把示例资质当真实内容写进标书，
+  #   后果比"引用为空"严重得多；因此默认排除，页面会如实提示"命中 N 条示例数据已排除"。
+  #   仅当需要演示检索链路时才改为 false（此时引用会带"⚠ 示例数据"标注与禁用说明）。
+  exclude_example_data: true
+  # 中标项目回流内容的检索加权（FR-017，2026-09-17）：命中"中标方案回流"的条目
+  #   相似度 +boost，使优质内容优先被参考；0 = 不加权（仍可检索，只是不优先）。
+  won_bid_boost: 0.05
+
+generation:                        # 并发生成（工程补充，待确认）
+  workers: 4                       # 文档并发数：文档间相互独立，LLM 调用为 I/O 密集，
+                                   # 线程池并行可显著缩短总时长；1 = 串行（旧行为）
+  doc_timeout_sec: 1800            # 单文档看门狗（秒）：并行模式下超时即标记失败并继续，
+                                   # 避免异常挂起耗掉整夜；quality 档思考模式耗时长故默认 30 分钟
+  section_target_words: 900        # 单章目标字数（FR-052）：注入 Prompt 引导篇幅；0 = 不限制
+  section_min_words: 400           # 单章最低期望字数：低于此值进入"需人工处理章节"（提示，不阻断）
+  section_history_keep: 20         # 每章保留的历史快照条数（FR-056）：支持差异对比与一键回滚；
+                                   # 0 = 不裁剪（快照是纯文本，占用很小）
+
+# 分册归类（FR-053，D60）：合并成一本标书时按此分组与排序。
+# 键 = 分册名（即生成的文件名），值 = 该分册包含的文档编号（顺序即合并顺序）。
+# 调整分册口径**只改这里**（如技术偏离表想放商务标，挪一行即可），代码无需改动。
+bid_volumes:
+  商务标: [DOC-01, DOC-03, DOC-05]
+  技术标: [DOC-06, DOC-07, DOC-08, DOC-09, DOC-10, DOC-13, DOC-14]
+  资格标: [DOC-02, DOC-04, DOC-11, DOC-12]
+  内部材料（不进标书）: [DOC-15, DOC-16]
+
+database:
+  path: "data/db/bidcraft.db"
+
+output:                            # Q-08 定稿（docs/12）
+  default_font_heading: "黑体"
+  default_font_body: "宋体"
+  default_font_size_pt: 12         # 小四
+  line_spacing: 1.5                # 1.5 倍行距
+  page_margin_cm: {top: 2.5, bottom: 2.5, left: 3.0, right: 2.5}
+
+compliance:
+  must_response_threshold: 0.98    # 工程补充，待确认
+  should_response_threshold: 0.90  # 工程补充，待确认
+  taboo_words_file: "knowledge_base/rule/taboo_words.json"
+  rules_file: "knowledge_base/rule/compliance_rules.json"
+  # 错别字与用字规范词表（FR-061 / C26）：word→right 对 + 可选的 context 限定
+  #（context 非空时须同段出现任一上下文词才报，放过"登陆地点"这类正确用法）；
+  # 专家可自行增删词条，改这个 JSON 即生效，无需改代码。
+  typo_words_file: "knowledge_base/rule/typo_words.json"
+  # 查重与原创性（FR-016，2026-09-17，零 LLM）：字符 4-gram + Jaccard 相似度。
+  #   threshold 默认 0.75 偏保守——只报"几乎一字不差"的段落，宁可少报不误报；
+  #   min_chars 太短的段落不参与比对（"详见附件"这类没有比对意义）。
+  duplication_threshold: 0.75
+  duplication_min_chars: 60
+
+blinding:                          # 暗标（匿名化）生成与导出（FR-057，4-1 批次）
+  # 暗标 = 评审前隐去投标人身份：生成时不注入公司资料、正文不得出现公司名/人名/标识，
+  # 导出时清空文档属性（作者/公司等元数据）。项目单独开关（页 2 可切换）。
+  company_names: []                # 投标人公司名称（多个）：暗标自查比对词 + 生成期禁用词
+  default_mode: false              # 新建项目默认是否暗标
+  # 必须署名的文档不纳入暗标约束——投标函（DOC-01）本来就要写投标人名称，
+  # 企业简介（DOC-02）与拟派人员介绍（DOC-12）天然带身份，若按暗标生成会产出错误内容。
+  # 需要调整只改这里（清空则"全部文档都受暗标约束"）。
+  exclude_docs: ["DOC-01", "DOC-02", "DOC-12"]
+  anonymized_label: "投标文件"      # 暗标封面/页眉的替代名（不出现公司名）
+
+logging:
+  level: "INFO"
+  file: "data/logs/bidcraft.log"
+  rotation: "10 MB"
+  retention: "30 days"

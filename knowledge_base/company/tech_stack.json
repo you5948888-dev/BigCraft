@@ -1,0 +1,10 @@
+[
+  {
+    "id": "T-001",
+    "domain": "",
+    "name": "Redis Cluster",
+    "description": "",
+    "_example": true,
+    "_note": "示例数据，仅用于开发验证；上线前请替换为公司真实技术栈"
+  }
+]

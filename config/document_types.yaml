@@ -1,0 +1,142 @@
+document_types:
+  DOC-01:
+    key: "cover_letter"
+    name: "投标函"
+    generator: "CoverLetterGenerator"
+    llm_tier: null
+    knowledge_bases: []
+    output_format: "docx"
+    priority: "P0"
+  DOC-02:
+    key: "company_intro"
+    name: "企业简介"
+    generator: "CompanyIntroGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["company"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-03:
+    key: "business_deviation"
+    name: "商务偏离表"
+    generator: "DeviationTableGenerator"
+    generator_params: {deviation_type: "business"}
+    llm_tier: "fast"
+    knowledge_bases: ["company"]
+    output_format: "xlsx"
+    priority: "P1"
+    source_categories: ["商务条款", "合同条款"]
+  DOC-04:
+    key: "project_cases"
+    name: "类似项目业绩表"
+    generator: "ProjectCasesGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["company", "project"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-05:
+    key: "service_commitment"
+    name: "服务承诺函"
+    generator: "ServiceCommitmentGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["template"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-06:
+    key: "tech_proposal"
+    name: "技术投标方案"
+    generator: "TechnicalProposalGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["project", "material", "industry"]
+    output_format: "docx"
+    priority: "P0"
+  DOC-07:
+    key: "implementation_plan"
+    name: "项目实施方案"
+    generator: "ImplementationPlanGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["project", "template"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-08:
+    key: "training_plan"
+    name: "培训方案"
+    generator: "TrainingPlanGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["template", "project"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-09:
+    key: "after_sales_plan"
+    name: "售后服务方案"
+    generator: "AfterSalesPlanGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["template", "project"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-10:
+    key: "tech_deviation"
+    name: "技术偏离表"
+    generator: "DeviationTableGenerator"
+    generator_params: {deviation_type: "technical"}
+    llm_tier: "fast"
+    knowledge_bases: ["company"]
+    output_format: "xlsx"
+    priority: "P1"
+    source_categories: ["功能需求", "性能需求", "安全需求", "格式要求"]
+  DOC-11:
+    key: "qualification"
+    name: "资质证明附件"
+    generator: "QualificationGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["company"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-12:
+    key: "personnel_intro"
+    name: "拟派人员介绍"
+    generator: "PersonnelIntroGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["company"]
+    output_format: "docx"
+    priority: "P1"
+  DOC-13:
+    key: "demo_plan"
+    name: "产品演示方案"
+    generator: "DemoPlanGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["project", "material"]
+    output_format: "docx"
+    priority: "P2"
+  DOC-14:
+    key: "innovation_plan"
+    name: "创新亮点方案"
+    generator: "InnovationPlanGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["industry", "material", "project"]
+    output_format: "docx"
+    priority: "P2"
+  DOC-15:
+    key: "mock_evaluation"
+    name: "模拟评标报告"
+    generator: "SimulatedEvaluationGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["rule"]
+    output_format: "docx"
+    priority: "P2"
+  DOC-16:
+    key: "bid_strategy"
+    name: "投标策略建议书"
+    generator: "BidStrategyGenerator"
+    llm_tier: "quality"
+    knowledge_bases: ["rule", "project"]
+    output_format: "docx"
+    priority: "P2"
+  SYS-01:
+    key: "compliance_report"
+    name: "合规检查报告"
+    generator: "ComplianceReportGenerator"
+    llm_tier: "fast"
+    knowledge_bases: ["rule"]
+    output_format: "docx"
+    priority: "P0"
+    is_system_output: true
